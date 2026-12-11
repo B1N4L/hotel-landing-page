@@ -5,6 +5,7 @@ import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { useEventConfig } from '../../context/EventConfigContext';
 import { WEDDING_ROOMS } from '../../data/weddingRooms';
 import { getRouteHeroImages, preloadImages } from '../../utils/preloadImages';
+import { preloadRouteModule } from '../../utils/routeLoaders';
 import { EDITORIAL_EASE, MagneticButton } from '../motion';
 
 export function Navbar() {
@@ -61,6 +62,7 @@ export function Navbar() {
     path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
 
   const handlePrefetch = (path: string) => {
+    preloadRouteModule(path);
     preloadImages(getRouteHeroImages(path, lightingMode));
   };
 

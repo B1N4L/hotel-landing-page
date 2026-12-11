@@ -845,73 +845,75 @@ export function FloorPlanSvg({
           )}
 
           {/* Draggable Zone Blocks */}
-          {ZONE_DEFINITIONS.map((zone) => {
-            if (!zones[zone.id]) return null;
-            const pos = zonePositions[zone.id];
-            const { w, h } = getZoneSizeForRoom(zone.id, calculation.room.id);
-            const isDance = zone.id === 'danceFloor';
-            const isStage = zone.id === 'stage';
+          <AnimatePresence initial={false}>
+            {ZONE_DEFINITIONS.map((zone) => {
+              if (!zones[zone.id]) return null;
+              const pos = zonePositions[zone.id];
+              const { w, h } = getZoneSizeForRoom(zone.id, calculation.room.id);
+              const isDance = zone.id === 'danceFloor';
+              const isStage = zone.id === 'stage';
 
-            return (
-              <motion.g
-                key={zone.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-                onPointerDown={(e) => handleZonePointerDown(e, zone.id)}
-                className="cursor-grab active:cursor-grabbing"
-              >
-                <rect
-                  x={pos.x - w / 2}
-                  y={pos.y - h / 2}
-                  width={w}
-                  height={h}
-                  rx={isDance ? 10 : 6}
-                  fill={isStage ? '#1C1917' : isDance ? '#F2EDE4' : '#FAF8F5'}
-                  fillOpacity={isStage ? 0.92 : 0.9}
-                  stroke="#B89146"
-                  strokeWidth={isStage ? 1.5 : 1.4}
-                  strokeDasharray={isDance ? '5 3' : undefined}
-                />
-                {isDance && (
+              return (
+                <motion.g
+                  key={zone.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+                  onPointerDown={(e) => handleZonePointerDown(e, zone.id)}
+                  className="cursor-grab active:cursor-grabbing"
+                >
                   <rect
-                    x={pos.x - w / 2 + 8}
-                    y={pos.y - h / 2 + 8}
-                    width={w - 16}
-                    height={h - 16}
-                    rx={6}
-                    fill="none"
+                    x={pos.x - w / 2}
+                    y={pos.y - h / 2}
+                    width={w}
+                    height={h}
+                    rx={isDance ? 10 : 6}
+                    fill={isStage ? '#1C1917' : isDance ? '#F2EDE4' : '#FAF8F5'}
+                    fillOpacity={isStage ? 0.92 : 0.9}
                     stroke="#B89146"
-                    strokeOpacity="0.4"
-                    strokeWidth="0.9"
+                    strokeWidth={isStage ? 1.5 : 1.4}
+                    strokeDasharray={isDance ? '5 3' : undefined}
                   />
-                )}
-                <text
-                  x={pos.x}
-                  y={pos.y - 3}
-                  textAnchor="middle"
-                  fill={isStage ? '#FAF8F5' : '#1C1917'}
-                  fontSize="10"
-                  fontWeight="600"
-                  fontFamily="Plus Jakarta Sans, sans-serif"
-                  letterSpacing="1.4"
-                >
-                  {zone.label.toUpperCase()}
-                </text>
-                <text
-                  x={pos.x}
-                  y={pos.y + 12}
-                  textAnchor="middle"
-                  fill={isStage ? '#B89146' : '#6B6259'}
-                  fontSize="9"
-                  fontFamily="Plus Jakarta Sans, sans-serif"
-                >
-                  {zone.footprintSqm} m² · Drag to move
-                </text>
-              </motion.g>
-            );
-          })}
+                  {isDance && (
+                    <rect
+                      x={pos.x - w / 2 + 8}
+                      y={pos.y - h / 2 + 8}
+                      width={w - 16}
+                      height={h - 16}
+                      rx={6}
+                      fill="none"
+                      stroke="#B89146"
+                      strokeOpacity="0.4"
+                      strokeWidth="0.9"
+                    />
+                  )}
+                  <text
+                    x={pos.x}
+                    y={pos.y - 3}
+                    textAnchor="middle"
+                    fill={isStage ? '#FAF8F5' : '#1C1917'}
+                    fontSize="10"
+                    fontWeight="600"
+                    fontFamily="Plus Jakarta Sans, sans-serif"
+                    letterSpacing="1.4"
+                  >
+                    {zone.label.toUpperCase()}
+                  </text>
+                  <text
+                    x={pos.x}
+                    y={pos.y + 12}
+                    textAnchor="middle"
+                    fill={isStage ? '#B89146' : '#6B6259'}
+                    fontSize="9"
+                    fontFamily="Plus Jakarta Sans, sans-serif"
+                  >
+                    {zone.footprintSqm} m² · Drag to move
+                  </text>
+                </motion.g>
+              );
+            })}
+          </AnimatePresence>
 
           {/* Dynamic Animated Tables / Rows */}
           <AnimatePresence initial={false}>

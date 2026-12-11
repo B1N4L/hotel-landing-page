@@ -10,23 +10,20 @@ import {
 } from './components/sections';
 import { EventConfigProvider } from './context/EventConfigContext';
 import { HomePage } from './pages/HomePage';
+import {
+  loadEventsPage,
+  loadNotFoundPage,
+  loadSpaceDetailPage,
+  loadStaysPage,
+  loadStudioPage,
+} from './utils/routeLoaders';
 
 // Lazy-load secondary routes so Vercel initial bundle stays fast
-const SpaceDetailPage = lazy(() =>
-  import('./pages/SpaceDetailPage').then((m) => ({ default: m.SpaceDetailPage }))
-);
-const StaysPage = lazy(() =>
-  import('./pages/StaysPage').then((m) => ({ default: m.StaysPage }))
-);
-const EventsPage = lazy(() =>
-  import('./pages/EventsPage').then((m) => ({ default: m.EventsPage }))
-);
-const StudioPage = lazy(() =>
-  import('./pages/StudioPage').then((m) => ({ default: m.StudioPage }))
-);
-const NotFoundPage = lazy(() =>
-  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
-);
+const SpaceDetailPage = lazy(loadSpaceDetailPage);
+const StaysPage = lazy(loadStaysPage);
+const EventsPage = lazy(loadEventsPage);
+const StudioPage = lazy(loadStudioPage);
+const NotFoundPage = lazy(loadNotFoundPage);
 
 function RouteSuspenseFallback() {
   return (
