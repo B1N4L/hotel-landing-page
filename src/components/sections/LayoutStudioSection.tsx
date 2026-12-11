@@ -12,6 +12,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useEventConfig } from '../../context/EventConfigContext';
+import { ErrorBoundary } from '../ErrorBoundary';
 import {
   SEATING_STYLES,
   ZONE_DEFINITIONS,
@@ -633,18 +634,24 @@ export function LayoutStudioSection({ standalone = false }: LayoutStudioSectionP
 
           {/* RIGHT PANEL — Interactive Architectural SVG Floor Plan */}
           <div className="lg:sticky lg:top-24 lg:col-span-7">
-            <FloorPlanSvg
-              calculation={calculation}
-              zones={zones}
-              zonePositions={zonePositions}
-              onZonePositionChange={handleZonePositionChange}
-              clusterOffsets={clusterOffsets}
-              onClusterOffsetChange={handleClusterOffsetChange}
-              selectedTableId={selectedTableId}
-              onSelectTable={setSelectedTableId}
-              onResetLayout={handleResetLayout}
-              hasCustomPositions={hasCustomPositions}
-            />
+            <ErrorBoundary
+              scope="studio"
+              resetKey={selectedRoomId}
+              onReset={handleResetLayout}
+            >
+              <FloorPlanSvg
+                calculation={calculation}
+                zones={zones}
+                zonePositions={zonePositions}
+                onZonePositionChange={handleZonePositionChange}
+                clusterOffsets={clusterOffsets}
+                onClusterOffsetChange={handleClusterOffsetChange}
+                selectedTableId={selectedTableId}
+                onSelectTable={setSelectedTableId}
+                onResetLayout={handleResetLayout}
+                hasCustomPositions={hasCustomPositions}
+              />
+            </ErrorBoundary>
           </div>
         </div>
       </div>

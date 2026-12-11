@@ -27,6 +27,7 @@ import {
 import { useEventConfig } from '../context/EventConfigContext';
 import { EVENT_OCCASIONS } from '../data/eventOccasions';
 import { WEDDING_ROOMS } from '../data/weddingRooms';
+import { NotFoundPage } from './NotFoundPage';
 
 export function SpaceDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -42,27 +43,7 @@ export function SpaceDetailPage() {
   const room = WEDDING_ROOMS.find((r) => r.slug === slug);
 
   if (!room) {
-    return (
-      <section className="mx-auto max-w-4xl px-6 pb-24 pt-36 text-center">
-        <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-brass">
-          Pavilion Not Found
-        </p>
-        <h1 className="mt-3 font-serif text-4xl text-espresso">
-          Return to Serendib Grand Pavilion
-        </h1>
-        <p className="mt-3 text-base text-stone">
-          The requested pavilion route could not be located. Explore our three signature venues
-          from the estate overview.
-        </p>
-        <div className="mt-8 flex justify-center gap-4">
-          <Link to="/">
-            <MagneticButton variant="primary" className="rounded-full">
-              Return Home
-            </MagneticButton>
-          </Link>
-        </div>
-      </section>
-    );
+    return <NotFoundPage variant="pavilion" />;
   }
 
   const isNight = lightingMode === 'night';
