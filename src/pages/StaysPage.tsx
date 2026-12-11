@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, BedDouble, Check, Eye, Maximize2, Sparkles, Users } from 'lucide-react';
 import {
@@ -7,9 +8,23 @@ import {
 } from '../components/motion';
 import { useEventConfig } from '../context/EventConfigContext';
 import { HOTEL_SUITES } from '../data/hotelSuites';
+import { buildStaysJsonLd, getRouteSeo } from '../data/seoConfig';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export function StaysPage() {
   const { openInquiry } = useEventConfig();
+  const meta = getRouteSeo('/stays');
+  const jsonLd = useMemo(() => buildStaysJsonLd(), []);
+
+  usePageMeta({
+    title: meta.title,
+    description: meta.description,
+    path: '/stays',
+    keywords: meta.keywords,
+    ogImage: meta.ogImage,
+    ogImageAlt: meta.ogImageAlt,
+    jsonLd,
+  });
 
   return (
     <div className="bg-alabaster">

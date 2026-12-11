@@ -119,9 +119,9 @@ export function FooterSection() {
 
           {/* The 3 Pavilions */}
           <div className="lg:col-span-4">
-            <h4 className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brass">
+            <h3 className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brass">
               Signature Pavilions
-            </h4>
+            </h3>
             <ul className="mt-4 space-y-3">
               {WEDDING_ROOMS.map((room) => (
                 <li key={room.id}>
@@ -151,9 +151,9 @@ export function FooterSection() {
           {/* Navigation & Top Return */}
           <div className="flex flex-col justify-between lg:col-span-4">
             <div>
-              <h4 className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brass">
+              <h3 className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brass">
                 Explore the Estate
-              </h4>
+              </h3>
               <ul className="mt-4 space-y-2.5 text-xs uppercase tracking-[0.18em] text-alabaster/75">
                 <li>
                   <Link

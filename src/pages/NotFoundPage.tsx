@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Compass, MapPin } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { EDITORIAL_EASE, MagneticButton } from '../components/motion';
 import { useEventConfig } from '../context/EventConfigContext';
+import { SEO_CONFIG } from '../data/seoConfig';
 import { WEDDING_ROOMS } from '../data/weddingRooms';
+import { usePageMeta } from '../hooks/usePageMeta';
 import { getRouteHeroImages, preloadImages } from '../utils/preloadImages';
 
 interface NotFoundPageProps {
@@ -41,29 +42,16 @@ export function NotFoundPage({ variant = 'route' }: NotFoundPageProps) {
 
   const isPavilion = variant === 'pavilion';
 
-  // Ensure mistyped client-side routes under SPA hosting carry noindex metadata while active
-  useEffect(() => {
-    const existingMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
-    if (existingMeta) {
-      const prevContent = existingMeta.getAttribute('content');
-      existingMeta.setAttribute('content', 'noindex, nofollow');
-      return () => {
-        if (prevContent !== null) {
-          existingMeta.setAttribute('content', prevContent);
-        } else {
-          existingMeta.removeAttribute('content');
-        }
-      };
-    }
-
-    const meta = document.createElement('meta');
-    meta.name = 'robots';
-    meta.content = 'noindex, nofollow';
-    document.head.appendChild(meta);
-    return () => {
-      meta.remove();
-    };
-  }, []);
+  usePageMeta({
+    title: isPavilion
+      ? `Pavilion Not Found | ${SEO_CONFIG.brandName}`
+      : `Page Not Found | ${SEO_CONFIG.brandName}`,
+    description: isPavilion
+      ? 'The requested pavilion space could not be located at Serendib Grand Pavilion.'
+      : 'The requested estate page could not be located at Serendib Grand Pavilion.',
+    path: location.pathname,
+    noindex: true,
+  });
 
   const handlePrefetch = (path: string) => {
     preloadImages(getRouteHeroImages(path, lightingMode));

@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
@@ -26,7 +27,13 @@ import {
 } from '../components/motion';
 import { useEventConfig } from '../context/EventConfigContext';
 import { EVENT_OCCASIONS } from '../data/eventOccasions';
+import {
+  buildSpaceDetailJsonLd,
+  getRouteSeo,
+  type SeoRouteKey,
+} from '../data/seoConfig';
 import { WEDDING_ROOMS } from '../data/weddingRooms';
+import { usePageMeta } from '../hooks/usePageMeta';
 import { NotFoundPage } from './NotFoundPage';
 
 export function SpaceDetailPage() {
@@ -41,6 +48,20 @@ export function SpaceDetailPage() {
   } = useEventConfig();
 
   const room = WEDDING_ROOMS.find((r) => r.slug === slug);
+  const routeKey = room ? (`/spaces/${room.slug}` as SeoRouteKey) : null;
+  const routeMeta = routeKey ? getRouteSeo(routeKey) : null;
+  const jsonLd = useMemo(() => (room ? buildSpaceDetailJsonLd(room) : undefined), [room]);
+
+  usePageMeta({
+    title: routeMeta?.title ?? 'Serendib Grand Pavilion',
+    description: routeMeta?.description ?? '',
+    path: routeKey ?? '/',
+    keywords: routeMeta?.keywords,
+    ogImage: room ? (lightingMode === 'night' ? room.images.night : room.images.day) : undefined,
+    ogImageAlt: room ? (lightingMode === 'night' ? room.images.nightAlt : room.images.dayAlt) : undefined,
+    jsonLd,
+    enabled: Boolean(room),
+  });
 
   if (!room) {
     return <NotFoundPage variant="pavilion" />;

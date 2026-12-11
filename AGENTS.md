@@ -35,3 +35,7 @@ Keep room capacities, slugs, and dimensions consistent across Home, Space Detail
 ## 6. Git Branching & Vercel Deployment Workflow
 - Branch Strategy: `main` is strictly reserved for Vercel production deployments. All ongoing development, feature additions, and fixes must happen on the `developer` branch (or feature branches merged into `developer`).
 - Vercel Compatibility: Maintain `vercel.json` SPA rewrites so React Router sub-routes (`/stays`, `/events`, `/studio`, `/spaces/:slug`) resolve cleanly on direct reloads, and always reference static images via `/images/...` from `public/images/`.
+
+## 7. White-Label SEO Configuration & Client Handover
+- All SEO placeholder data (domain, contact, geo coordinates, social URLs, route titles/descriptions) is centralized in `seo.config.json`.
+- Before customizing or deploying for a purchasing client, read `SEO_HANDOVER.md` and run `npm run sync:seo` (also triggered automatically by `npm run build`) to keep `index.html`, `public/robots.txt`, and `public/sitemap.xml` synchronized.
