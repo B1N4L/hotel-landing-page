@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Check, Compass, Users } from 'lucide-react';
 import {
@@ -8,11 +9,25 @@ import {
 import { useEventConfig } from '../context/EventConfigContext';
 import { EVENT_OCCASIONS } from '../data/eventOccasions';
 import { SEATING_STYLES } from '../data/layoutCalculator';
+import { buildEventsJsonLd, getRouteSeo } from '../data/seoConfig';
 import { WEDDING_ROOMS } from '../data/weddingRooms';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export function EventsPage() {
   const navigate = useNavigate();
   const { setSelectedRoomId, setSeatingStyleId, openInquiry } = useEventConfig();
+  const meta = getRouteSeo('/events');
+  const jsonLd = useMemo(() => buildEventsJsonLd(), []);
+
+  usePageMeta({
+    title: meta.title,
+    description: meta.description,
+    path: '/events',
+    keywords: meta.keywords,
+    ogImage: meta.ogImage,
+    ogImageAlt: meta.ogImageAlt,
+    jsonLd,
+  });
 
   const handleTestInStudio = (
     roomId: (typeof WEDDING_ROOMS)[number]['id'],
