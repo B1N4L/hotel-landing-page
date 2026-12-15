@@ -1,7 +1,23 @@
+import { useMemo } from 'react';
 import { TopStraddlingTitle } from '../components/motion';
 import { LayoutStudioSection } from '../components/sections';
+import { buildStudioJsonLd, getRouteSeo } from '../data/seoConfig';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export function StudioPage() {
+  const meta = getRouteSeo('/studio');
+  const jsonLd = useMemo(() => buildStudioJsonLd(), []);
+
+  usePageMeta({
+    title: meta.title,
+    description: meta.description,
+    path: '/studio',
+    keywords: meta.keywords,
+    ogImage: meta.ogImage,
+    ogImageAlt: meta.ogImageAlt,
+    jsonLd,
+  });
+
   return (
     <div className="bg-alabaster">
       <TopStraddlingTitle

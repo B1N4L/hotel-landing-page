@@ -1,0 +1,172 @@
+{
+  "_templateNotice": "PROTOTYPE PLACEHOLDER SEO CONFIG — Replace placeholder domain, contact, geo coordinates, and social URLs before live client launch. See SEO_HANDOVER.md for the AI agent checklist.",
+  "allowIndexing": true,
+  "siteUrl": "https://serendibgrandpavilion.example.com",
+  "lastUpdated": "2026-12-11",
+  "brandName": "Serendib Grand Pavilion",
+  "shortBrandName": "Serendib Estate",
+  "tagline": "Inland Countryside Luxury Stays, Weddings & Event Estate",
+  "locale": "en_US",
+  "themeColor": "#FAF8F5",
+  "defaultTitle": "Serendib Grand Pavilion | Luxury Inland Stays, Weddings & Event Estate in Sri Lanka",
+  "defaultDescription": "A Geoffrey Bawa-inspired tropical-modernist countryside sanctuary in Sri Lanka overlooking emerald paddy fields—offering private luxury suites, landmark weddings, candlelit galas, and 650-guest summits.",
+  "defaultKeywords": [
+    "Serendib Grand Pavilion",
+    "Sri Lanka luxury countryside hotel",
+    "tropical modernist estate Sri Lanka",
+    "destination wedding venue Sri Lanka",
+    "paddy valley luxury suites",
+    "pillarless convention ballroom Sri Lanka",
+    "executive retreat estate Sri Lanka",
+    "architectural event pavilion"
+  ],
+  "defaultOgImage": "/images/hero-estate.jpg",
+  "defaultOgImageAlt": "Serendib Grand Pavilion reflection pool, manicured estate lawns, and emerald paddy fields in Sri Lanka",
+  "contact": {
+    "streetAddress": "Paddy Valley Estate",
+    "addressLocality": "Matale District",
+    "addressRegion": "Central Province",
+    "postalCode": "21000",
+    "addressCountry": "LK",
+    "telephone": "+94 66 227 8900",
+    "email": "events@serendibpavilion.lk",
+    "priceRange": "$$$$",
+    "geo": {
+      "latitude": 7.4675,
+      "longitude": 80.6234
+    }
+  },
+  "social": {
+    "twitterHandle": "@serendibestate",
+    "sameAs": [
+      "https://www.instagram.com/serendibpavilion.example",
+      "https://www.facebook.com/serendibpavilion.example",
+      "https://www.linkedin.com/company/serendib-grand-pavilion-example"
+    ]
+  },
+  "verification": {
+    "googleSiteVerification": ""
+  },
+  "routes": {
+    "/": {
+      "title": "Serendib Grand Pavilion | Luxury Inland Stays, Weddings & Event Estate in Sri Lanka",
+      "description": "An inland Sri Lankan tropical-modernist estate overlooking emerald paddy terraces—uniting private suites, The Grand Lotus Ballroom (650 max), The Grand Verandah Balcony (240 max), and Banyan Courtyard (400 max).",
+      "keywords": [
+        "Serendib Grand Pavilion",
+        "luxury hotel Sri Lanka paddy fields",
+        "destination wedding estate Sri Lanka",
+        "tropical modernism architecture Sri Lanka",
+        "corporate summit venue Sri Lanka"
+      ],
+      "ogImage": "/images/hero-estate.jpg",
+      "ogImageAlt": "Serendib Grand Pavilion reflection pool, manicured lawns, and emerald paddy terraces at golden hour",
+      "breadcrumbLabel": "Estate Home",
+      "sitemap": {
+        "changefreq": "weekly",
+        "priority": 1.0
+      }
+    },
+    "/stays": {
+      "title": "Stays & Private Suites | Serendib Grand Pavilion",
+      "description": "Explore our three residential tiers overlooking rice terraces and private walled plunge-pool courtyards—Paddy View Verandah Room (58 m²), Lotus Courtyard Suite (92 m²), and Estate Owner's Pavilion Villa (165 m²).",
+      "keywords": [
+        "luxury suites Sri Lanka",
+        "private plunge pool suite Sri Lanka",
+        "paddy view verandah room",
+        "wedding buyout accommodation Sri Lanka"
+      ],
+      "ogImage": "/images/suite-villa.jpg",
+      "ogImageAlt": "Estate Owner's Pavilion Villa verandah terrace facing misty Sri Lankan paddy valleys",
+      "breadcrumbLabel": "Stays & Suites",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": 0.85
+      }
+    },
+    "/events": {
+      "title": "Weddings, Private Galas & Corporate Summits | Serendib Grand Pavilion",
+      "description": "Three hosting pillars across indoor pillarless halls, elevated paddy-view verandahs, and open-air banyan lawns—crafted for multi-day weddings, candlelit milestone galas, and 650-delegate executive summits.",
+      "keywords": [
+        "destination weddings Sri Lanka",
+        "luxury gala venue Sri Lanka",
+        "corporate retreat summit venue",
+        "countryside estate events Sri Lanka"
+      ],
+      "ogImage": "/images/events-gala.jpg",
+      "ogImageAlt": "Candlelit evening milestone celebration on the covered estate verandah in Sri Lanka",
+      "breadcrumbLabel": "Events & Celebrations",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": 0.85
+      }
+    },
+    "/studio": {
+      "title": "Interactive Floor Plan & Guest Capacity Studio | Serendib Grand Pavilion",
+      "description": "Plan seating layouts live across all three pavilions. Adjust guest counts (30–650), test Banquet, Theatre, and Cocktail styles, toggle production zones, and preview blueprint footprints.",
+      "keywords": [
+        "wedding floor plan planner",
+        "event seating capacity calculator",
+        "banquet layout studio",
+        "Sri Lanka wedding venue planner"
+      ],
+      "ogImage": "/images/balcony-day.jpg",
+      "ogImageAlt": "The Grand Verandah Balcony overlooking terraced paddy fields in warm daylight",
+      "breadcrumbLabel": "Floor Plan Studio",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": 0.8
+      }
+    },
+    "/spaces/lotus-ballroom": {
+      "title": "The Grand Lotus Ballroom (1,200 m²) | Serendib Grand Pavilion",
+      "description": "Indoor pillarless convention hall spanning 40.0 m × 30.0 m under coffered Burmese teak—hosting up to 450 banquet guests, 650 theatre delegates, or 550 cocktail receptions.",
+      "keywords": [
+        "The Grand Lotus Ballroom",
+        "pillarless ballroom Sri Lanka",
+        "650 capacity conference hall",
+        "luxury banquet hall Sri Lanka"
+      ],
+      "ogImage": "/images/ballroom-day.jpg",
+      "ogImageAlt": "The Grand Lotus Ballroom pillarless interior with clerestory windows overlooking estate lawns",
+      "breadcrumbLabel": "The Grand Lotus Ballroom",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": 0.85
+      }
+    },
+    "/spaces/verandah-balcony": {
+      "title": "The Grand Verandah Balcony (450 m²) | Serendib Grand Pavilion",
+      "description": "Elevated covered timber-and-stone balcony (30.0 m × 15.0 m) overlooking terraced emerald paddy fields—ideal for 160 banquet guests, 220 theatre seats, or 240 cocktail receptions.",
+      "keywords": [
+        "The Grand Verandah Balcony",
+        "paddy view wedding balcony",
+        "covered timber verandah venue Sri Lanka",
+        "cocktail reception terrace"
+      ],
+      "ogImage": "/images/balcony-day.jpg",
+      "ogImageAlt": "The Grand Verandah Balcony with teak colonnades overlooking terraced emerald paddy fields",
+      "breadcrumbLabel": "The Grand Verandah Balcony",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": 0.85
+      }
+    },
+    "/spaces/banyan-courtyard": {
+      "title": "The Banyan Courtyard & Reflecting Pool (850 m²) | Serendib Grand Pavilion",
+      "description": "Open-air manicured sunset lawn and quiet stone reflecting pool (34.0 m × 25.0 m) for 320 banquet guests, 400 ceremony seats, or 380 garden cocktail guests.",
+      "keywords": [
+        "The Banyan Courtyard",
+        "outdoor garden wedding Sri Lanka",
+        "reflecting pool ceremony lawn",
+        "open-air estate banquet"
+      ],
+      "ogImage": "/images/courtyard-day.jpg",
+      "ogImageAlt": "Open-air wedding ceremony setup beneath an ancient banyan tree beside a quiet reflecting pool",
+      "breadcrumbLabel": "The Banyan Courtyard",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": 0.85
+      }
+    }
+  }
+}
